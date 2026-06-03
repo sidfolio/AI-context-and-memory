@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BREW · Designing context you can see, hold, and reshape</title>
+<meta name="description" content="A Human-AI interaction research project on intuitive, explicit, and mutable AI context. Presented at the NYU Tandon Research Excellence Exhibit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="sidfolio.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="topnav" id="topnav">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 3C9 3 6.5 5.2 6.5 8.6c0 1.6.6 2.9 1.6 4.1C9.3 14.3 10 15.6 10 17.4V19h4v-1.6c0-1.8.7-3.1 1.9-4.7 1-1.2 1.6-2.5 1.6-4.1C17.5 5.2 15 3 12 3Z" fill="currentColor"/><rect x="10" y="20" width="4" height="1.6" rx="0.8" fill="currentColor"/></svg>
+    </span>
+    <span class="brand-name">brew<span class="tld"> / bloom</span></span>
+  </a>
+  <nav class="navlinks">
+    <a href="#problem">Problem</a>
+    <a href="#research">Research</a>
+    <a href="#ideation">Ideation</a>
+    <a href="#model">Model</a>
+    <a href="#study">Study</a>
+    <a href="#product">Product</a>
+  </nav>
+  <a class="nav-cta" href="#connect">Connect</a>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-meta">
+      <span class="hero-pill"><span class="dot"></span>NYU Tandon · Research Excellence Exhibit 2026</span>
+      <span class="hero-pill">Human-AI Interaction</span>
+      <span class="hero-pill">Positioned for UIST</span>
+    </div>
+    <h1>Giving AI a memory you can <em>see, hold, and reshape.</em></h1>
+    <p class="hero-sub">AI has a goldfish memory. It forgets your constraints, misremembers your goals, and forces you to repeat yourself. And you cannot even see what it thinks it knows about you. BREW asks a deceptively simple question: what metaphors can we use to design context that is intuitive, explicit, and mutable?</p>
+
+    <div class="hero-credits">
+      <div class="hero-credit">
+        <div class="k">Researchers</div>
+        <div class="v">Sid Srivastava &amp; Issac Ting</div>
+      </div>
+      <div class="hero-credit">
+        <div class="k">Mentorship</div>
+        <div class="v">Vedant Das Swain &amp; Kevin Chow <br><span>NYU COPHEE Lab, NYU Tandon</span></div>
+      </div>
+      <div class="hero-credit">
+        <div class="k">System</div>
+        <div class="v">BLOOM <br><span>Bi-directional Latent Object-Oriented Memory</span></div>
+      </div>
+      <div class="hero-credit">
+        <div class="k">Discipline</div>
+        <div class="v">Interaction architecture <br><span>Context as interface</span></div>
+      </div>
+    </div>
+
+    <div class="hero-figure">
+      <figure class="browser">
+        <div class="browser-bar">
+          <div class="browser-dots"><i></i><i></i><i></i></div>
+          <div class="browser-url">bloom.app · context view</div>
+        </div>
+        <div class="browser-body"><img src="assets/banner.png" alt="The BLOOM application: a chat conversation on the left, and an editable, visible context view on the right."></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROBLEM ===================== -->
+<section class="section" id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="num">01</span><span class="rule"></span><span class="lbl">The Problem</span></div>
+      <h2 class="title">Every conversation with an AI starts from <em>zero.</em></h2>
+      <p class="lede">You tell it who you are, what you need, what your constraints are. It holds that for exactly as long as the tab stays open. Close it, and the model of you is gone. But even within one conversation, the problem is worse than forgetting.</p>
+    </div>
+
+    <div class="prose" style="margin-bottom:40px">
+      <p class="lead-in">The AI does not just forget. It actively degrades.</p>
+      <p>As a conversation grows, the model loses track of what you said earlier. It makes premature assumptions before you have finished explaining. It anchors to its own earlier outputs and resists correction. And when it goes wrong, it often cannot recover, even when you tell it so directly.</p>
+      <p>The result is a fundamental mismatch. Users build up context across turns, but the AI's ability to use that context deteriorates as the conversation grows. The context is technically there, sitting in the chat history, but it is buried, unstructured, and increasingly invisible to the model. This is the within-session problem BREW is designed to fix.</p>
+    </div>
+
+    <div class="stats" style="margin-bottom:64px">
+      <div class="stat">
+        <div class="big">39<span class="unit">%</span></div>
+        <div class="lab">average performance drop measured across multi-turn conversations, the more you tell it, the more it loses</div>
+      </div>
+      <div class="stat">
+        <div class="big">0</div>
+        <div class="lab">persistent, structured model of you that survives a closed tab or a mid-conversation pivot</div>
+      </div>
+      <div class="stat">
+        <div class="big">100<span class="unit">%</span></div>
+        <div class="lab">invisible, you cannot inspect, correct, or steer what the AI believes about you</div>
+      </div>
+    </div>
+
+    <div class="pull">
+      <p>The context is there. It is just buried, unstructured, and invisible to the very model that is supposed to use it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESEARCH / BACKGROUND ===================== -->
+<section class="section tint" id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="num">02</span><span class="rule"></span><span class="lbl">Background &amp; Related Work</span></div>
+      <h2 class="title">Standing where three research threads <em>meet.</em></h2>
+      <p class="lede">BREW sits at the intersection of long-context failure in language models, direct manipulation as an interaction philosophy, and prior attempts to reify memory and intent. We read widely before we built anything.</p>
+    </div>
+
+    <div class="grid g3" style="margin-bottom:56px">
+      <div class="card lift">
+        <div class="card-num">A</div>
+        <h3>Long contexts fail</h3>
+        <p>Language models use long contexts poorly, attention sags in the middle, and multi-turn performance degrades. The information is present but not usable.</p>
+      </div>
+      <div class="card lift">
+        <div class="card-num">B</div>
+        <h3>Direct manipulation wins</h3>
+        <p>Shneiderman's principle: people reason better about visible objects they can act on directly than about hidden state addressed through commands.</p>
+      </div>
+      <div class="card lift">
+        <div class="card-num">C</div>
+        <h3>Memory is unsolved</h3>
+        <p>Prior systems reify conversational memory and intent, but treat retrieval across sessions, not the live, steerable model of a person within one.</p>
+      </div>
+    </div>
+
+    <div class="overline" style="margin-bottom:20px">Reading list that shaped the work</div>
+    <div class="reading">
+      <div class="read-item">
+        <div><div class="ri-title">Lost in the Middle: How Language Models Use Long Contexts</div><div class="ri-note">Evidence that models ignore information buried mid-context. Motivates externalizing context out of the transcript.</div></div>
+        <div class="ri-cat">Long context</div>
+      </div>
+      <div class="read-item">
+        <div><div class="ri-title">Direct Manipulation: A Step Beyond Programming Languages</div><div class="ri-note">Shneiderman's foundation: visible objects, reversible actions, immediate feedback. BREW's interaction spine.</div></div>
+        <div class="ri-cat">Foundations</div>
+      </div>
+      <div class="read-item">
+        <div><div class="ri-title">Direct Manipulation vs. Interface Agents</div><div class="ri-note">The Shneiderman and Maes debate. BREW argues you can have agency and an agent at once.</div></div>
+        <div class="ri-cat">Foundations</div>
+      </div>
+      <div class="read-item">
+        <div><div class="ri-title">DirectGPT: A Direct Manipulation Interface to Interact with LLMs</div><div class="ri-note">Bringing manipulable objects to LLM interaction. A close neighbor in the design space.</div></div>
+        <div class="ri-cat">Manipulation + LLMs</div>
+      </div>
+      <div class="read-item">
+        <div><div class="ri-title">Memolet: Reifying the Reuse of User-AI Conversational Memories</div><div class="ri-note">Reifies memory for cross-session reuse. BREW deliberately solves the orthogonal within-session problem.</div></div>
+        <div class="ri-cat">Memory</div>
+      </div>
+      <div class="read-item">
+        <div><div class="ri-title">Brickify: Expressive Design Intent Specification through Direct Manipulation</div><div class="ri-note">Blocks and bricks as a grammar for intent. Inspiration for our physical block game.</div></div>
+        <div class="ri-cat">Manipulation</div>
+      </div>
+      <div class="read-item">
+        <div><div class="ri-title">Don't Just Tell Me, Ask Me: AI Systems that Intelligently Frame</div><div class="ri-note">On framing and elicitation. Informs how BREW surfaces what it does not yet know.</div></div>
+        <div class="ri-cat">Elicitation</div>
+      </div>
+      <div class="read-item">
+        <div><div class="ri-title">Luminate &amp; Boundary Objects</div><div class="ri-note">Structured exploration of design spaces, and artifacts that hold shared meaning between people and systems.</div></div>
+        <div class="ri-cat">Structure</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== IDEATION ===================== -->
+<section class="section" id="ideation">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="num">03</span><span class="rule"></span><span class="lbl">Ideation</span></div>
+      <h2 class="title">We made the abstraction <em>physical</em> before we made it digital.</h2>
+      <p class="lede">Context architecture is abstract. To pressure-test the idea with real people, we built a hands-on block game: players construct their life context out of physical blocks, then weather a mid-conversation pivot and watch what breaks.</p>
+    </div>
+
+    <div class="prose" style="margin-bottom:44px">
+      <p>Blocks make the abstraction concrete. Stacking reveals weight and dependency. Moving a block shows ripple effects. Cloning a story across domains shows how one human moment can justify constraints in several places at once. Each session ran 8 to 12 minutes and produced both a physical structure and a set of narrative insights that fed directly into our research observations.</p>
+    </div>
+
+    <div class="ideation-grid" style="margin-bottom:64px">
+      <div class="scenario">
+        <div class="sc-top"><div class="sc-n">Scenario 01</div><h3>The Thesis Crunch</h3><div class="sc-theme">How context collapses under pressure</div></div>
+        <p>A grad student with a Friday thesis, a half-marathon, a relationship, and an $80 budget. The advisor moves the deadline to Tuesday. The player rebuilds and watches a single hard constraint propagate across every domain.</p>
+        <div class="sc-foot"><span><b>Demonstrates</b><br>Cloning, lateral links</span><span><b>12 min</b><br>3 rounds</span></div>
+      </div>
+      <div class="scenario">
+        <div class="sc-top"><div class="sc-n">Scenario 02</div><h3>The Creative Block</h3><div class="sc-theme">How cloning builds new insight</div></div>
+        <p>A designer who suddenly cannot work. By cloning one story (a colleague left) across unexpected aspects, the player discovers the root cause is isolation, not skill. The clones make a hidden dependency visible.</p>
+        <div class="sc-foot"><span><b>Demonstrates</b><br>Cross-Part reasoning</span><span><b>10 min</b><br>3 rounds</span></div>
+      </div>
+      <div class="scenario">
+        <div class="sc-top"><div class="sc-n">Scenario 03</div><h3>The Budget Pivot</h3><div class="sc-theme">How context survives change</div></div>
+        <p>A product manager mid-sprint when the company pivots. The player shows which constraints survive when they are externalized and visible, versus which fall through the cracks when buried in chat and Slack.</p>
+        <div class="sc-foot"><span><b>Demonstrates</b><br>Constraint survival</span><span><b>10 min</b><br>3 rounds</span></div>
+      </div>
+    </div>
+
+    <div class="overline" style="margin-bottom:20px">Who showed up at the exhibit</div>
+    <div class="prose" style="margin-bottom:28px">
+      <p>What we did not expect was who resonated. None of them were AI researchers. All of them recognized the frustration immediately.</p>
+    </div>
+    <div class="encounters">
+      <div class="encounter">
+        <div class="who"><span class="av">M</span>An NYU math alum, class of the 1980s</div>
+        <p>He understood the problem before the second sentence was finished. What turned into a proper, crouched-down conversation showed the idea lands across generations of technical thinking.</p>
+      </div>
+      <div class="encounter">
+        <div class="who"><span class="av">L</span>A lawyer</div>
+        <p>He saw it through the lens of disclosure and informed consent. If the AI holds a model of you, you have a right to see and correct it. Context becomes a question of rights.</p>
+      </div>
+      <div class="encounter">
+        <div class="who"><span class="av">A</span>A senior product designer, Amazon</div>
+        <p>She started riffing on how this maps to enterprise AI workflows, where constraints span teams and a lost requirement is expensive. Context as shared, durable state.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MODEL ===================== -->
+<section class="section tint" id="model">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="num">04</span><span class="rule"></span><span class="lbl">The Core Idea &amp; Data Model</span></div>
+      <h2 class="title">Context as a first-class object you <em>live inside.</em></h2>
+      <p class="lede">BLOOM externalizes the AI's working state. Instead of context buried in chat history where neither side can see it clearly, it becomes a visible, editable object that lives alongside the conversation. The chat handles dialogue. The context view handles the AI's model of you. They update each other, but stay structurally separate.</p>
+    </div>
+
+    <div class="prose" style="margin-bottom:48px">
+      <p>The context view is not a summary of the chat. It is a parallel representation of your world that the AI reads directly before generating every response. That makes BLOOM a soft explainability mechanism: it gives you enough visibility into the AI's working state to calibrate trust and intervene when it is wrong, without exposing model internals or demanding technical knowledge.</p>
+    </div>
+
+    <!-- the five-level ladder -->
+    <div class="card" style="padding:8px 32px; margin-bottom:48px">
+      <div class="ladder">
+        <div class="rung">
+          <div class="lvl"><span class="glyph" style="background:#0B0930">W</span><span class="nm serif">World</span></div>
+          <div class="body"><p><span class="role">The identity container.</span> It tells the AI that everything below belongs to one person with one coherent life, so it can reason across domains: a knee injury, a thesis deadline, and an $80 budget are constraints on the same human, sometimes in tension.</p></div>
+        </div>
+        <div class="rung">
+          <div class="lvl"><span class="glyph" style="background:#6366F1">P</span><span class="nm serif">Parts</span></div>
+          <div class="body"><p><span class="role">The major domains of a life.</span> Academic, Health, Finance, Relationships, Creative work. Each Part is a bounded region of the World, and the AI treats constraints from different Parts differently.</p></div>
+        </div>
+        <div class="rung">
+          <div class="lvl"><span class="glyph" style="background:#7C6FF0">A</span><span class="nm serif">Aspects</span></div>
+          <div class="body"><p><span class="role">The dimensions within a Part.</span> Within Academic: Deadlines, Work schedule, Output, Energy. Aspects are the interpretive frame, they tell the AI what kind of thing a Point is. The Aspect is what gives a Point its meaning.</p></div>
+        </div>
+        <div class="rung">
+          <div class="lvl"><span class="glyph" style="background:#9B8DF2">·</span><span class="nm serif">Points</span></div>
+          <div class="body"><p><span class="role">Machine-actionable facts.</span> Concrete, specific, directly usable as constraints. "Thesis due Friday 11:59pm." "No shellfish, allergy." Everything below justifies a Point. Everything above contextualizes it.</p><div class="eg">Points are where meaning crystallizes.</div></div>
+        </div>
+        <div class="rung">
+          <div class="lvl"><span class="glyph" style="background:#C9BFF8;color:#5B43C9">"</span><span class="nm serif">Stories</span></div>
+          <div class="body"><p><span class="role">The raw human evidence.</span> Your own words, unprocessed and emotional. The AI does not act on Stories directly. It reads them to understand why a Point exists and how heavily to weight it. The relationship is many-to-many: one Story can ground four Points across three Parts.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- interactive canvas -->
+    <div class="overline" style="margin-bottom:6px">Interactive</div>
+    <h3 class="serif" style="font-size:26px;margin:0 0 8px;color:var(--ink)">Walk the hierarchy yourself</h3>
+    <p style="color:var(--slate-600);max-width:46rem;margin:0 0 22px;font-size:16px">This is Maya's world, our running example. Click a Part to zoom into its Aspects, click an Aspect to see its Points, then open a Point to read the Stories that ground it. Zooming is the only navigation. The act of going deeper is the act of moving down the hierarchy.</p>
+    <div class="canvas-shell" id="bloom-canvas"></div>
+    <p class="figcap"><span class="tag">Live demo</span><span>A faithful recreation of BLOOM's semantic-zoom canvas, built from the project's real sample data.</span></p>
+  </div>
+</section>
+
+<!-- ===================== CONSTRAINT TYPES ===================== -->
+<section class="section" id="constraints">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="num">05</span><span class="rule"></span><span class="lbl">Constraint Types</span></div>
+      <h2 class="title">Not all facts are equal. Every Point carries a <em>certainty signal.</em></h2>
+      <p class="lede">BLOOM tags every Point with one of three constraint types. They tell the AI how much flexibility it has, and they give it a decision hierarchy without asking users to assign numbers or understand model internals. Hard, conditional, and soft are vocabulary people already have.</p>
+    </div>
+
+    <div class="grid g3">
+      <div class="ctype hard">
+        <span class="chip hard"><span class="d"></span>Hard</span>
+        <h3>Zero flexibility</h3>
+        <p>The AI must never violate, suggest around, or treat these as negotiable. They carry irreversible or harmful consequences if ignored.</p>
+        <div class="ex"><b>Examples.</b> Thesis due Friday 11:59pm. No shellfish, allergy. $80 weekly food budget.</div>
+      </div>
+      <div class="ctype cond">
+        <span class="chip cond"><span class="d"></span>Conditional</span>
+        <h3>True under a condition</h3>
+        <p>Respected only when a specific condition is active, and ignored when it is not. The condition is the trigger.</p>
+        <div class="ex"><b>Examples.</b> No new writing after Thursday 6pm, active only in deadline weeks. Light Thursdays during crunch.</div>
+      </div>
+      <div class="ctype soft">
+        <span class="chip soft"><span class="d"></span>Soft</span>
+        <h3>Real but bendable</h3>
+        <p>Genuine preferences the AI respects by default, but can trade off when something harder conflicts. Hard wins, then conditional, then soft.</p>
+        <div class="ex"><b>Examples.</b> Prefers long uninterrupted writing blocks. Gets bored easily with repetitive meals.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INTERACTION GRAMMAR ===================== -->
+<section class="section tint" id="grammar">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="num">06</span><span class="rule"></span><span class="lbl">Interaction Grammar</span></div>
+      <h2 class="title">The layout <em>is</em> the semantic model.</h2>
+      <p class="lede">BLOOM is built on Shneiderman's direct manipulation principles. The context view is not a form to fill out. It is a spatial, manipulable representation of your world, where spatial properties are semantic, not just aesthetic.</p>
+    </div>
+
+    <div class="split wide-r">
+      <div class="feat-list">
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/><path d="M11 8v6M8 11h6"/></svg></div>
+          <div><h4>Semantic zoom is navigation</h4><p>The zoom level corresponds exactly to the data layer. World shows Parts, zoom into a Part to reveal Aspects, into an Aspect to reveal Points, into a Point to reveal Stories. No tabs, no menus. You zoom.</p></div>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+          <div><h4>Drag-induced zoom</h4><p>When linking across Parts, dragging a connector beyond a boundary zooms out to the World, and into another Part zooms in. The drag gesture itself controls the level of abstraction. Intent surfaces the right view.</p></div>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 6H15M6 8.5v7a2.5 2.5 0 0 0 2.5 2.5H15"/></svg></div>
+          <div><h4>Lateral linking, the graph layer</h4><p>The hierarchy is a tree, but context is a graph. The same anxiety affects academics, gym focus, and budget. Aspects, Points, and Stories form explicit cross-Part edges that enable the AI to reason across domains.</p></div>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M14 14h4v4M14 18l4-4"/></svg></div>
+          <div><h4>Resize encodes weight, distance encodes relatedness</h4><p>A larger node carries more context weight in the AI's prompt. Nodes placed closer together are more semantically related. Moving two Parts closer is a direct intervention on the AI's semantic model.</p></div>
+        </div>
+      </div>
+      <figure>
+        <div class="browser">
+          <div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-url">bloom.app · World</div></div>
+          <div class="browser-body browser-scroll"><img src="assets/world-layer.svg" alt="The World view: Parts laid out as bounded regions on a canvas, sized by weight."></div>
+        </div>
+        <p class="figcap"><span class="tag">World view</span><span>Parts as bounded regions. Size reflects context weight, position reflects relatedness.</span></p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STUDY ===================== -->
+<section class="section" id="study">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="num">07</span><span class="rule"></span><span class="lbl">The Study</span></div>
+      <h2 class="title">One claim, tested three ways.</h2>
+      <p class="lede">The research tests a specific hypothesis: that giving users direct manipulation over the AI's context layer improves constraint survival under change, reduces context drift, and increases trust calibration. Three conditions isolate the contribution of manipulation over mere visibility.</p>
+    </div>
+
+    <div class="conditions" style="margin-bottom:48px">
+      <div class="cond">
+        <div class="tag">C1</div>
+        <h3>Baseline chat</h3>
+        <p>A standard conversational interface. Context is buried in history. No visibility, no manipulation. We expect the lowest constraint survival.</p>
+        <div class="flags">
+          <div class="flag"><span class="mk n">✕</span>Context visible</div>
+          <div class="flag"><span class="mk n">✕</span>Context editable</div>
+        </div>
+      </div>
+      <div class="cond">
+        <div class="tag">C2</div>
+        <h3>Read-only context panel</h3>
+        <p>Context is externalized and visible alongside the chat. Users can see what the AI knows but cannot change it. Soft explainability without agency.</p>
+        <div class="flags">
+          <div class="flag"><span class="mk y">✓</span>Context visible</div>
+          <div class="flag"><span class="mk n">✕</span>Context editable</div>
+        </div>
+      </div>
+      <div class="cond c3">
+        <span class="badge-best">Hypothesis</span>
+        <div class="tag">C3</div>
+        <h3>BLOOM, full</h3>
+        <p>Context externalized, visible, and directly editable. Add, remove, edit, reposition, resize, and laterally link any node. Soft explainability with direct manipulation.</p>
+        <div class="flags">
+          <div class="flag"><span class="mk y">✓</span>Context visible</div>
+          <div class="flag"><span class="mk y">✓</span>Context editable</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hypo">
+      <div class="inner">
+        <div class="overline">The core metric · constraint survival</div>
+        <p>Does a constraint set early in the conversation <span class="hl">survive a pivot task</span> midway through? C1 should lose the most. C3 should hold. C2 isolates what visibility alone buys you, before you add the power to act.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRODUCT ===================== -->
+<section class="section tint" id="product">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="num">08</span><span class="rule"></span><span class="lbl">The Product</span></div>
+      <h2 class="title">BLOOM, built and running.</h2>
+      <p class="lede">The architecture is implemented as a working React application. The chat lives on the left, the context view on the right, and semantic zoom carries you from World, through Parts and Aspects, down to the Stories in your own words.</p>
+    </div>
+
+    <div class="gallery">
+      <div class="shot">
+        <div class="shot-img"><img src="assets/world-layer.svg" alt="World view in the BLOOM app"></div>
+        <div class="shot-cap"><h4>World view</h4><p>All Parts visible as bounded regions, sized by weight and arranged by relatedness.</p></div>
+      </div>
+      <div class="shot">
+        <div class="shot-img"><img src="assets/part-layer.svg" alt="Part view with aspect diamonds and points"></div>
+        <div class="shot-cap"><h4>Zoom into a Part</h4><p>Aspects appear as diamonds. Points sit within, each carrying its constraint type.</p></div>
+      </div>
+      <div class="shot">
+        <div class="shot-img"><img src="assets/aspect-layer.svg" alt="Aspect view showing points and their grounding stories"></div>
+        <div class="shot-cap"><h4>Aspect view</h4><p>Points with their grounding Stories and constraint chips, ready to inspect and edit.</p></div>
+      </div>
+      <div class="shot">
+        <div class="shot-img"><img src="assets/banner.png" alt="The full BLOOM app with conversation and context side by side"></div>
+        <div class="shot-cap"><h4>Conversation plus context</h4><p>Chat and the editable context model side by side, each updating the other.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTRIBUTION ===================== -->
+<section class="section" id="contribution">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="num">09</span><span class="rule"></span><span class="lbl">Contribution</span></div>
+      <h2 class="title">A better contract between you and the AI.</h2>
+      <p class="lede">Language models manipulate linguistic form without grounding in intent. BLOOM does not fix that. It gives the model a structured, externalized cheat sheet that you control, one that cannot be lost mid-context, overwritten by earlier outputs, or degraded through failed correction.</p>
+    </div>
+
+    <div class="prose" style="margin-bottom:52px">
+      <p>You remain the authoritative source of your own context. The AI reads it. The interface makes the relationship between the two legible and steerable. That is the contribution: not a better model, but a directly manipulable, hierarchically structured, spatially organized context layer that sits between you and the machine.</p>
+    </div>
+
+    <div class="overline" style="margin-bottom:20px">To be precise, what BLOOM is not</div>
+    <div class="notlist">
+      <div class="notcard">
+        <div class="x">✕</div>
+        <h4>Not a memory retrieval system</h4>
+        <p>It does not fetch past conversations across sessions. That is a different problem. BLOOM keeps context accurate, visible, and steerable within the session as it evolves.</p>
+      </div>
+      <div class="notcard">
+        <div class="x">✕</div>
+        <h4>Not a prompt engineering tool</h4>
+        <p>Users do not write prompts. They manipulate context objects directly, and the AI reads those objects.</p>
+      </div>
+      <div class="notcard">
+        <div class="x">✕</div>
+        <h4>Not a summary of the chat</h4>
+        <p>The context view is a parallel structure, maintained alongside the conversation and updated by it, but structurally independent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER / CONNECT ===================== -->
+<footer class="footer" id="connect">
+  <div class="wrap">
+    <h2>If you work at the intersection of AI and interaction design, <em>I would love to connect.</em></h2>
+    <p class="f-lede">The conversations from that afternoon at the exhibit have already shaped what comes next. This work continues under the mentorship of the NYU COPHEE Lab at NYU Tandon.</p>
+    <a class="footer-cta" href="#top">Get in touch <span aria-hidden="true">→</span></a>
+
+    <div class="f-credits">
+      <div class="f-cr"><div class="k">Researchers</div><div class="v">Sid Srivastava<br>Issac Ting</div></div>
+      <div class="f-cr"><div class="k">Mentorship</div><div class="v">Vedant Das Swain<br>Kevin Chow<br><span>NYU COPHEE Lab</span></div></div>
+      <div class="f-cr"><div class="k">Presented at</div><div class="v">NYU Tandon School of Engineering<br><span>Research Excellence Exhibit, 2026</span></div></div>
+      <div class="f-cr"><div class="k">System</div><div class="v">BLOOM<br><span>Bi-directional Latent Object-Oriented Memory</span></div></div>
+    </div>
+
+    <div class="f-tags">
+      <span class="f-tag">#HCI</span>
+      <span class="f-tag">#HumanAIInteraction</span>
+      <span class="f-tag">#UXResearch</span>
+      <span class="f-tag">#ConversationalAI</span>
+      <span class="f-tag">#NYUTandon</span>
+    </div>
+
+    <div class="f-bottom">
+      <span>BREW · Context as an interaction primitive</span>
+      <span>Positioned for UIST · Built on the Sidfolio design system</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // scroll progress + nav state
+  const nav = document.getElementById('topnav');
+  const prog = document.getElementById('progress');
+  function onScroll() {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    nav.classList.toggle('scrolled', y > 40);
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // active section in nav
+  const links = [...document.querySelectorAll('.navlinks a')];
+  const map = links.map(a => ({ a, el: document.querySelector(a.getAttribute('href')) })).filter(x => x.el);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = '#' + e.target.id;
+        links.forEach(l => l.style.color = '');
+        const hit = links.find(l => l.getAttribute('href') === id);
+        if (hit && nav.classList.contains('scrolled')) hit.style.color = 'var(--primary)';
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  map.forEach(m => io.observe(m.el));
+</script>
+<script src="canvas.js"></script>
+
+<!-- thumbnail for offline bundling -->
+<template id="__bundler_thumbnail" data-bg-color="#0B0930">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" fill="#0B0930"/>
+    <path d="M50 26c-9 0-16 6.6-16 16.3 0 4.8 1.9 8.6 4.8 12.2 3.6 4.5 5.6 8.4 5.6 13.7V72h11v-3.8c0-5.3 2-9.2 5.6-13.7 2.9-3.6 4.8-7.4 4.8-12.2C65.9 32.6 59 26 50 26Z" fill="#8B8AB7"/>
+    <rect x="46" y="74" width="8" height="4" rx="2" fill="#8B8AB7"/>
+  </svg>
+</template>
+
+<style id="__om-edit-overrides"></style>
+</body>
+</html>
